@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "NewsProject": {
+      "title": "NewsProject",
+      "description": "A short-form AI news video project with custom script, 3D avatar settings, translation, and fact-check metadata.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "category": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "aspectRatio": {
+          "type": "string",
+          "enum": ["9:16", "16:9"]
+        },
+        "avatarId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "factCheckStatus": {
+          "type": "string",
+          "enum": ["unchecked", "verified", "needs_review", "hoax"]
+        },
+        "accuracyScore": {
+          "type": "number"
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 hashtags for social distribution"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "language",
+        "aspectRatio",
+        "avatarId",
+        "factCheckStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ScheduledPost": {
+      "title": "ScheduledPost",
+      "description": "A scheduled social media publication slot on the monthly content calendar.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "platform": {
+          "type": "string",
+          "enum": ["youtube", "tiktok", "instagram", "x"]
+        },
+        "scheduledDate": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "scheduledTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^[0-9]{2}:[0-9]{2}$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["scheduled", "published", "cancelled"]
+        },
+        "autoPublish": {
+          "type": "boolean"
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "tags": {
+          "type": "array",
+          "description": "Up to 10 hashtags"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "platform",
+        "scheduledDate",
+        "scheduledTime",
+        "status",
+        "autoPublish",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FactCheckRecord": {
+      "title": "FactCheckRecord",
+      "description": "Saved real-time fact-checking and hoax verification audit record.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "headline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "claimText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "verdict": {
+          "type": "string",
+          "enum": ["verified", "needs_review", "hoax"]
+        },
+        "accuracyScore": {
+          "type": "number"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "headline",
+        "claimText",
+        "verdict",
+        "accuracyScore",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Breaking article push notification item tracked per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "category",
+        "summary",
+        "isRead",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/NewsProject" },
+      "description": "User-owned AI news video studio projects"
+    },
+    "/schedules/{scheduleId}": {
+      "schema": { "$ref": "#/entities/ScheduledPost" },
+      "description": "Monthly social media content calendar posts"
+    },
+    "/factChecks/{checkId}": {
+      "schema": { "$ref": "#/entities/FactCheckRecord" },
+      "description": "Historical real-time fact-check and hoax verification audits"
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Per-user breaking article push notification feed"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "WartaKlip Studio",
+  "description": "Studio video berita pendek AI bergaya Remotion dengan pembawa berita 3D Three.js interaktif, sulih suara natural, cek fakta & hoaks real-time, terjemahan multi-bahasa, penjadwalan kalender media sosial, serta analitik sentimen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
